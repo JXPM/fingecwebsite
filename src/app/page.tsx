@@ -60,23 +60,24 @@ export default function Home() {
   return (
     <>
       {/* Section Héro avec animation de texte */}
-      <section ref={heroRef} className="relative h-screen max-h-[800px] overflow-hidden ">
+      <section ref={heroRef} className="relative h-[calc(100svh-80px)] lg:h-screen min-h-[620px] max-h-[800px] overflow-hidden bg-[#0f0a0c]">
         {/* Image de fond */}
-        <div className="absolute inset-0 flex-grow pt-40">
+        {/* Sur téléphone et tablette, la photo reste en haut et le texte passe dessous, pour ne pas couvrir les visages */}
+        <div className="absolute inset-x-0 top-0 h-[60%] lg:h-full">
           <Image
-            src="/images/pagep.avif"
-            alt="Équipe FINGEC"
+            src="/images/accueil.webp"
+            alt="Un conseiller explique des chiffres à un client"
             fill
-            className="object-cover"
+            className="object-cover object-[78%_50%] lg:object-[70%_50%]"
             priority
             quality={90}
             sizes="100vw"
           />
-          <div className="absolute inset-0 bg-black/30"></div>
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0f0a0c] via-[#0f0a0c]/20 to-transparent lg:bg-gradient-to-r lg:from-[#0f0a0c]/80 lg:via-[#0f0a0c]/50 lg:to-[#0f0a0c]/5"></div>
         </div>
 
         {/* Contenu animé */}
-        <div className="container-custom h-full flex flex-col justify-center relative z-10">
+        <div className="container-custom h-full flex flex-col justify-end pb-12 lg:justify-center lg:pb-0 relative z-10">
           <motion.div
             initial="hidden"
             animate={heroControls}
@@ -90,7 +91,7 @@ export default function Home() {
                 }
               }
             }}
-            className="max-w-3xl mx-auto mt-16 md:mt-24 text-center space-y-6 text-white"
+            className="max-w-3xl mx-auto text-center space-y-4 text-white lg:mx-0 lg:mt-24 lg:max-w-[600px] lg:space-y-6 lg:text-left"
           >
             <motion.h1 
               variants={{
@@ -138,7 +139,7 @@ export default function Home() {
                   }
                 }
               }}
-              className="flex flex-col sm:flex-row gap-4 pt-4 justify-center"
+              className="flex flex-col sm:flex-row gap-4 pt-4 justify-center lg:justify-start"
             >
               <motion.div
                 variants={{
