@@ -58,9 +58,6 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} ${inter.className}`}
     >
-      <head>
-        <link rel="stylesheet" href="/tarteaucitron/css/tarteaucitron.css" />
-      </head>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(cabinet) }} />
         <ClientBody>{children}</ClientBody>

@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -340,8 +342,8 @@ const ApplicationForm = ({ defaultPosition = '', isSpontaneous = false }: Applic
         <p className="text-xs text-muted-foreground mt-4">
           En soumettant ce formulaire, vous acceptez que les informations saisies soient utilisées dans
           le cadre de votre candidature. Conformément au RGPD, vous disposez d'un droit d'accès,
-          de rectification et de suppression de vos données. Pour en savoir plus, consultez notre
-          politique de confidentialité.
+          de rectification et de suppression de vos données. Pour en savoir plus, consultez notre{" "}
+          <Link href="/politique-confidentialite" className="underline hover:text-primary">politique de confidentialité</Link>.
         </p>
       </form>
     </Form>

@@ -36,7 +36,7 @@ const Header = () => {
     >
       <div className="container-custom flex items-center justify-between px-0 w-full max-w-full">
         {/* FINGEC Title - Left Section */}
-        <div className="flex flex-col items-start pl-9">
+        <div className="flex flex-col items-start pl-4 sm:pl-9 xl:pl-4 min-[1360px]:pl-9">
           <Link href="/" className="cursor-pointer hover:opacity-80 transition-opacity">
             <div className="font-bold text-5xl text-primary tracking-tighter">
               FINGEC
@@ -48,12 +48,12 @@ const Header = () => {
         </div>
         
         {/* Navigation - Centered Section */}
-        <div className="hidden md:flex flex-1 items-center justify-center mx-4">
+        <div className="hidden xl:flex flex-1 items-center justify-center mx-1 min-[1360px]:mx-4">
           <Navigation />
         </div>
 
         {/* Logo - Right Section */}
-        <div className="flex items-center pr-9">
+        <div className="flex items-center ml-auto xl:ml-0 pr-2 xl:pr-4 min-[1360px]:pr-9">
           <div className="hidden md:block">
             <Button asChild variant="default" size="sm" className="mr-4">
               <Link href="/nous-contacter">
@@ -75,7 +75,7 @@ const Header = () => {
         </div>
 
         {/* Mobile Menu Button - Right Section (Mobile only) */}
-        <div className="md:hidden">
+        <div className="xl:hidden pr-2 sm:pr-7">
           <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}> {/* Changé ici */}
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon">

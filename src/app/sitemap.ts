@@ -12,6 +12,9 @@ const PAGES = [
   "/nous-contacter",
   "/outils-liens",
   "/outils-liens/bulletin-paie",
+  "/mentions-legales",
+  "/politique-confidentialite",
+  "/conditions-utilisation",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
