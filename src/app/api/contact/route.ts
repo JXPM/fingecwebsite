@@ -1,12 +1,12 @@
 import { NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
 
-// Configuration directe pour Gmail (plus fiable que les variables d'environnement dans ce cas)
+// Identifiants lus dans .env : jamais de mot de passe dans le code (dépôt public)
 const transporter = nodemailer.createTransport({
   service: 'gmail', // Utilise le service prédéfini Gmail
   auth: {
-    user: "christian.nkatta@gmail.com",
-    pass: "xyfmwacskohdcshk",
+    user: process.env.SMTP_USER,
+    pass: process.env.SMTP_PASS,
   },
 });
 
@@ -26,7 +26,7 @@ export async function POST(request: Request) {
 
     // Configuration de l'email
     const mailOptions = {
-      from: '"Site FINGEC" <christian.nkatta@gmail.com>', // Doit correspondre à l'email auth
+      from: `"Site FINGEC" <${process.env.SMTP_USER}>`, // Doit correspondre à l'email auth
       to: "expert@fingec.fr", // Email de destination fixe
       replyTo: email,
       subject: `Nouveau message: ${subject}`,

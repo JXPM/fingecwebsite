@@ -6,6 +6,17 @@ const nextConfig = {
   output: "standalone",
   //output: 'export',
   // distDir: 'out',
+  // Une seule adresse officielle : www.fingec.fr renvoie vers fingec.fr
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.fingec.fr" }],
+        destination: "https://fingec.fr/:path*",
+        permanent: true,
+      },
+    ];
+  },
   images: {
      unoptimized: true,
      remotePatterns: [

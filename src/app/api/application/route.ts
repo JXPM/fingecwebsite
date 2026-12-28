@@ -13,12 +13,12 @@ const ALLOWED_MIME_TYPES = [
 ];
 const UPLOAD_DIR = join(process.cwd(), 'public', 'uploads', 'cv');
 
-// Transporteur email (configuration directe Gmail)
+// Transporteur email (identifiants dans .env)
 const transporter = nodemailer.createTransport({
   service: 'gmail',
   auth: {
-    user: "christian.nkatta@gmail.com",
-    pass: "xyfmwacskohdcshk",
+    user: process.env.SMTP_USER,
+    pass: process.env.SMTP_PASS,
   },
 });
 
@@ -87,7 +87,7 @@ export async function POST(request: Request) {
 
     // Construction de l'email
 const mailOptions = {
-  from: '"Recrutement FINGEC" <christian.nkatta@gmail.com>',
+  from: `"Recrutement FINGEC" <${process.env.SMTP_USER}>`,
   to: "expert@fingec.fr",
   replyTo: fields.email,
   subject: `Candidature: ${fields.position} - ${fields.firstName} ${fields.lastName}`,

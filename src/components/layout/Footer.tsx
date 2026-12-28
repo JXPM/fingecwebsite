@@ -69,7 +69,7 @@ const Footer = () => {
             <h3 className="font-semibold text-lg mb-4">Liens rapides</h3>
             <ul className="space-y-3">
               <li>
-                <Link href="/nos-actualites" className="text-muted-foreground hover:text-primary transition-colors">
+                <Link href="/nos-actualites/base-de-documentation" className="text-muted-foreground hover:text-primary transition-colors">
                   Actualités
                 </Link>
               </li>
