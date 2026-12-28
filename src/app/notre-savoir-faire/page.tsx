@@ -261,7 +261,7 @@ export default function NotreSavoirFaire() {
         
         .animate-active {
           opacity: 1;
-          transform: translateY(0);
+          transform: none !important;
         }
         
         /* Animation fade-in-up */

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import CookieButton from "@/components/CookieButton";
 import { Separator } from "@/components/ui/separator";
 import {
   MapPin,
@@ -17,7 +18,7 @@ const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-secondary/10 pt-12 pb-4">
+    <footer className="bg-secondary/10 pt-12 pb-24 xl:pb-4">
       <div className="container-custom">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Logo et présentation */}
@@ -84,7 +85,7 @@ const Footer = () => {
                 </Link>
               </li>
               <li>
-                <Link href="#" className="text-muted-foreground hover:text-primary transition-colors">
+                <Link href="/mentions-legales" className="text-muted-foreground hover:text-primary transition-colors">
                   Mentions légales
                 </Link>
               </li>
@@ -124,13 +125,14 @@ const Footer = () => {
 
         <div className="flex flex-col md:flex-row justify-between items-center text-sm text-muted-foreground">
           <div>© {currentYear} FINGEC. Tous droits réservés.</div>
-          <div className="mt-4 md:mt-0">
-            <Link href="#" className="hover:text-primary transition-colors mr-4">
+          <div className="mt-4 md:mt-0 flex flex-wrap justify-center gap-x-4 gap-y-2">
+            <Link href="/politique-confidentialite" className="hover:text-primary transition-colors">
               Politique de confidentialité
             </Link>
-            <Link href="#" className="hover:text-primary transition-colors">
+            <Link href="/conditions-utilisation" className="hover:text-primary transition-colors">
               Conditions d'utilisation
             </Link>
+            <CookieButton className="hover:text-primary transition-colors" />
           </div>
         </div>
       </div>

@@ -79,7 +79,7 @@ export default function ClientBody({
       <Toaster position="top-center" />
       <Header />
 
-      <main className="flex-grow pt-20">
+      <main className="flex-grow pt-20 overflow-x-clip">
         <AnimatePresence mode="wait" initial={isFirstMount}>
           <motion.div
             key={pathname}

@@ -36,7 +36,7 @@ const MobileMenu = ({ onClose }: MobileMenuProps) => {
   };
 
   return (
-    <div className="flex flex-col h-full py-6 px-4">
+    <div className="flex flex-col h-full overflow-y-auto py-6 px-4">
       {/* Header avec logo cliquable */}
       <div 
         onClick={handleHeaderClick}

@@ -116,13 +116,18 @@
   border-radius: 16px;
   box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
   box-sizing: border-box;
-  left: 50%;
   max-width: 720px;
   padding: 28px 20px 18px;
   position: fixed;
-  top: 50%;
-  transform: translate(-50%, -50%);
   width: calc(100% - 24px);
+}
+
+/* La fenêtre reste entière à l'écran, même sur un petit téléphone */
+html body #tarteaucitronRoot div#tarteaucitronAlertBig {
+  box-sizing: border-box;
+  max-height: calc(100dvh - 24px);
+  max-width: calc(100vw - 24px);
+  overflow-y: auto;
 }
 
 #tarteaucitronRoot #tarteaucitronAlertBig::before {
@@ -217,7 +222,14 @@
   }
 
   #tarteaucitronRoot #tarteaucitronAlertBig::before {
-    height: 124px;
-    width: 124px;
+    height: 88px;
+    width: 88px;
+  }
+}
+
+/* Sur téléphone, la mascotte cookies ne doit pas couvrir la saisie de l'assistant */
+@media (max-width: 640px) {
+  body:has([data-chat-ouvert]) #tarteaucitronIcon {
+    display: none !important;
   }
 }

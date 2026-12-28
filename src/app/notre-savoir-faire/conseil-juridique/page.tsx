@@ -58,7 +58,7 @@ function AnimatedSection({ children, className, animation = "fade" }: { children
     <div
       ref={ref}
       className={`${className} ${animations[animation]} ${
-        isVisible ? "opacity-100 translate-x-0 translate-y-0 scale-100" : ""
+        isVisible ? "opacity-100 !translate-x-0 !translate-y-0 !scale-100" : ""
       }`}
     >
       {children}

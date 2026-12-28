@@ -66,7 +66,7 @@ export default function MapBox() {
     return (
       <div className="h-[250px] w-full rounded-lg border border-gray-200 bg-gray-50 p-4 flex flex-col items-start justify-center gap-3">
         <p className="text-sm text-muted-foreground">
-          La carte interactive est desactivee tant que vous n'avez pas accepte les cookies/services Mapbox.
+          La carte interactive est désactivée tant que vous n'avez pas accepté le service Mapbox.
         </p>
         <button
           type="button"
@@ -74,7 +74,7 @@ export default function MapBox() {
           className="rounded-md bg-primary px-3 py-2 text-sm font-medium text-white hover:opacity-90 transition-opacity"
           disabled={!isTacReady}
         >
-          Gerer mes cookies
+          Gérer mes cookies
         </button>
       </div>
     );
