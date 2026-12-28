@@ -113,7 +113,7 @@ const Footer = () => {
               <li className="flex items-start">
                 <Clock className="h-5 w-5 text-primary mr-3 mt-0.5" />
                 <span className="text-muted-foreground">
-                  Lun - Ven: 9h00- 18h00<br />
+                  Lun - Ven: 9h-12h et 14h-18h<br />
                   Sam - Dim: Fermé
                 </span>
               </li>

@@ -16,7 +16,7 @@ const FAQ: { question: string; answer: string }[] = [
   {
     question: "Quels sont vos horaires ?",
     answer:
-      "Le cabinet est ouvert du lundi au vendredi, de 9h à 18h. Nous sommes fermés le week-end sauf rendez-vous exceptionnels."
+      "Le cabinet est ouvert du lundi au vendredi, de 9h à 12h et de 14h à 18h. Nous sommes fermés le week-end sauf rendez-vous exceptionnels."
   },
   {
     question: "Quels services proposez-vous ?",

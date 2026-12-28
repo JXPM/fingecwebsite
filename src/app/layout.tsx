@@ -44,7 +44,7 @@ const cabinet = {
     addressLocality: "Geispolsheim",
     addressCountry: "FR",
   },
-  openingHours: "Mo-Fr 09:00-18:00",
+  openingHours: ["Mo-Fr 09:00-12:00", "Mo-Fr 14:00-18:00"],
 };
 
 export default function RootLayout({

@@ -351,8 +351,8 @@ export default function Home() {
               className="order-2 lg:order-1 relative h-[400px] bg-slate-200 rounded-lg shadow-xl"
             >
               <Image
-                src="/images/equipe.webp"
-                alt="Équipe FINGEC"
+                src="/images/assistance.webp"
+                alt="Poignée de main entre un conseiller et son client"
                 fill
                 className="object-cover rounded-lg"
                 quality={90}
