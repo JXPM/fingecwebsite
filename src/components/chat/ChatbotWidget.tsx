@@ -285,7 +285,7 @@ export default function ChatbotWidget() {
 
   // Fenêtre chatbot
   return (
-    <div data-chat-ouvert className="fixed z-50 bottom-4 right-4 w-[calc(100%-2rem)] max-w-xs sm:max-w-sm h-96 rounded-2xl border border-primary bg-white shadow-2xl flex flex-col overflow-hidden">
+    <div className="fixed z-50 bottom-4 right-4 w-[calc(100%-2rem)] max-w-xs sm:max-w-sm h-96 rounded-2xl border border-primary bg-white shadow-2xl flex flex-col overflow-hidden">
       {/* Header avec bouton de fermeture toujours accessible */}
       <div className="flex items-center justify-between p-3 bg-primary text-white sticky top-0 z-10">
         <div className="font-bold select-none">FINGEC - BOT</div>

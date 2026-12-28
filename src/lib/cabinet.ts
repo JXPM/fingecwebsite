@@ -3,7 +3,7 @@
 export const CABINET = {
   nom: "FINGEC",
   forme: "Société à responsabilité limitée (SARL) à associé unique",
-  capital: "", // ex. "10 000 euros"
+  capital: "1 000 euros",
   adresse: "6 rue Frédéric Chopin, 67118 Geispolsheim, France",
   siret: "808 015 994 00037",
   rcs: "808 015 994 RCS Strasbourg",

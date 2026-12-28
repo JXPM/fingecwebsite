@@ -71,7 +71,7 @@ export default function PolitiqueConfidentialite() {
         <p>Le site n'utilise ni cookie publicitaire, ni outil de mesure d'audience.</p>
         <ul>
           <li>
-            <strong>tarteaucitron</strong> (nécessaire) : retient votre choix sur les cookies, 1 an au plus.
+            <strong>fingec_cookies</strong> (nécessaire) : retient votre choix sur la carte pendant 6 mois.
           </li>
           <li>
             <strong>newsletter_subscribed_base-documentation</strong> (nécessaire) : retient dans votre navigateur que

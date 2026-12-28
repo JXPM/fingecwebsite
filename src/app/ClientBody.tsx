@@ -7,7 +7,7 @@ import { Toaster } from "react-hot-toast";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import ChatbotWidget from "@/components/chat/ChatbotWidget";
-import TarteaucitronInit from "@/components/TarteaucitronInit";
+import CookieBanner from "@/components/CookieBanner";
 
 export default function ClientBody({
   children,
@@ -73,8 +73,7 @@ export default function ClientBody({
 
   return (
 <div className="flex flex-col min-h-screen antialiased">
-    {/* Init de Tarteaucitron ici (client-side only) */}
-      <TarteaucitronInit />
+      <CookieBanner />
 
       <Toaster position="top-center" />
       <Header />
