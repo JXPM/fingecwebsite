@@ -18,31 +18,9 @@ services:
     networks:
       - web
 
-  # ----------------------------------------------------------------------
-  # Base de donnees MySQL : decommenter quand la newsletter passera en prod.
-  # Pensez aussi a regler DB_HOST=db dans .env et a importer le schema :
-  #   docker compose exec -T db mysql -u root -p < database/newsletter_schema.sql
-  # ----------------------------------------------------------------------
-  # db:
-  #   image: mysql:8
-  #   container_name: fingec-site-db
-  #   restart: unless-stopped
-  #   environment:
-  #     MYSQL_DATABASE: ${DB_NAME}
-  #     MYSQL_USER: ${DB_USER}
-  #     MYSQL_PASSWORD: ${DB_PASSWORD}
-  #     MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
-  #   volumes:
-  #     - db_data:/var/lib/mysql
-  #   networks:
-  #     - web
-
 # Reseau Docker partage, cree par le projet pharmaclick. Le Caddy qui y tourne
 # route app.fingec.fr et pharmaclick ; on s'y greffe pour exposer fingec.fr.
 networks:
   web:
     external: true
     name: pharmaclick_web
-
-# volumes:
-#   db_data:

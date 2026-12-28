@@ -102,6 +102,6 @@ cd /opt/fingec-site && git pull && docker compose up -d --build
 
 ## Base de données (plus tard)
 
-La newsletter n'est pas encore en prod. Le moment venu : décommenter le service
-`db` dans `docker-compose.yml`, mettre `DB_HOST=db` + identifiants dans `.env`,
-puis importer `database/newsletter_schema.sql`.
+La newsletter passe par Brevo (liste, envois, desinscription). Renseigner
+`BREVO_API_KEY`, `BREVO_LIST_ID` et `BREVO_DOI_TEMPLATE_ID` dans `.env`, puis
+`docker compose up -d`.
