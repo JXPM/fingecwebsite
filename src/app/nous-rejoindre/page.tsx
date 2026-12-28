@@ -227,69 +227,6 @@ export default function NousRejoindre() {
           </div>
         </div>
       </section>
-
-      {/* Témoignages */}
-      <section className="py-20 bg-secondary/5">
-        <div className="container-custom">
-          <h2 className="heading-secondary text-center mb-12">Ils ont rejoint FINGEC</h2>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-            <Card className="bg-white">
-              <CardContent className="pt-6">
-                <div className="mb-4">
-                  <p className="italic text-muted-foreground">
-                    "J'ai rejoint FINGEC il y a 3 ans comme comptable et j'apprécie particulièrement
-                    l'ambiance de travail et les possibilités d'évolution offertes par le cabinet."
-                  </p>
-                </div>
-                <div className="flex items-center">
-                  <div className="w-10 h-10 rounded-full bg-gray-200 mr-3" />
-                  <div>
-                    <p className="font-medium">Sophie M.</p>
-                    <p className="text-sm text-muted-foreground">Comptable</p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card className="bg-white">
-              <CardContent className="pt-6">
-                <div className="mb-4">
-                  <p className="italic text-muted-foreground">
-                    "En tant que débutant, j'ai été très bien encadré par mon équipe. La formation continue
-                    me permet de progresser rapidement dans mes compétences."
-                  </p>
-                </div>
-                <div className="flex items-center">
-                  <div className="w-10 h-10 rounded-full bg-gray-200 mr-3" />
-                  <div>
-                    <p className="font-medium">Thomas L.</p>
-                    <p className="text-sm text-muted-foreground">Assistant comptable</p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card className="bg-white">
-              <CardContent className="pt-6">
-                <div className="mb-4">
-                  <p className="italic text-muted-foreground">
-                    "Ce qui me plaît chez FINGEC, c'est la diversité des missions et des clients.
-                    Chaque jour apporte de nouveaux défis et de nouvelles opportunités d'apprentissage."
-                  </p>
-                </div>
-                <div className="flex items-center">
-                  <div className="w-10 h-10 rounded-full bg-gray-200 mr-3" />
-                  <div>
-                    <p className="font-medium">Julie D.</p>
-                    <p className="text-sm text-muted-foreground">Responsable sociale</p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </section>
     </>
   );
 }
