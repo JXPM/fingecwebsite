@@ -35,7 +35,7 @@ export default function CookieBanner() {
       className="fixed inset-x-3 bottom-3 z-[60] max-h-[calc(100dvh-1.5rem)] overflow-y-auto rounded-xl border border-gray-200 bg-white p-5 shadow-2xl outline-none sm:right-auto sm:left-4 sm:bottom-4 sm:w-[420px]"
     >
       <div className="flex items-center gap-3">
-        <Image src="/images/cookie-mascot.png" alt="" width={44} height={44} className="h-11 w-11 shrink-0 object-contain" />
+        <Image src="/images/cookie-mascot.webp" alt="" width={44} height={44} className="h-11 w-11 shrink-0 object-contain" />
         <h2 id="titre-cookies" className="text-lg font-semibold text-primary">Vos choix sur les cookies</h2>
       </div>
       <p className="mt-3 text-sm leading-relaxed text-gray-700">

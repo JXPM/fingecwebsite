@@ -17,6 +17,15 @@ const nextConfig = {
       },
     ];
   },
+  // Les photos restent une semaine dans le navigateur : visites suivantes immédiates
+  async headers() {
+    return [
+      {
+        source: "/images/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" }],
+      },
+    ];
+  },
   images: {
      unoptimized: true,
      remotePatterns: [

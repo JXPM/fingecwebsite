@@ -127,7 +127,7 @@ export default function Social() {
               {/* Emplacement pour une image professionnelle */}
               <div className="absolute inset-0 flex items-center justify-center text-gray-400">
                 <Image
-                    src="/images/paie.jpg"
+                    src="/images/paie.webp"
                     alt="Image de gestion de la paie"
                     className="object-cover w-full h-full rounded-lg"
                     priority
@@ -145,10 +145,9 @@ export default function Social() {
               {/* Emplacement pour une image professionnelle */}
               <div className="absolute inset-0 flex items-center justify-center text-gray-400">
               <Image
-                    src="/images/RH.jpg"
+                    src="/images/rh.webp"
                     alt="Image de gestion des ressources humaines"
                     className="object-cover w-full h-full rounded-lg"
-                    priority
                     fill
                     quality={90}
                 />

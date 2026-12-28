@@ -126,7 +126,7 @@ export default function ConseilJuridique() {
               {/* Emplacement pour une image professionnelle */}
               <div className="absolute inset-0 flex items-center justify-center text-gray-400">
               <Image 
-                  src="/images/cabinet-juridique.jpg"
+                  src="/images/cabinet-juridique.webp"
                   alt="Image de conseil juridique"
                   className="object-cover w-full h-full rounded-lg"
                   priority
@@ -144,10 +144,9 @@ export default function ConseilJuridique() {
               {/* Emplacement pour une image professionnelle */}
               <div className="absolute inset-0 flex items-center justify-center text-gray-400">
               <Image 
-                  src="/images/assistance.jpg"
+                  src="/images/assistance.webp"
                   alt="Image d'assistance juridique"
                   className="object-cover w-full h-full rounded-lg"
-                  priority
                   fill
                   quality={90}
                 />
