@@ -1,95 +1,57 @@
-// src/app/api/newsletter/subscribe/route.ts
 import { NextRequest, NextResponse } from 'next/server';
-import mysql from 'mysql2/promise';
-import nodemailer from 'nodemailer';
+import { SITE_URL } from '@/lib/site';
 
-const dbConfig = {
-  host: process.env.DB_HOST || 'localhost',
-  user: process.env.DB_USER || 'root', 
-  password: process.env.DB_PASSWORD || '',
-  database: process.env.DB_NAME || 'fingec_newsletter',
-  charset: 'utf8mb4'
-};
+// Inscription à la newsletter via Brevo, avec confirmation par email (double
+// opt-in) : la personne n'est inscrite qu'après avoir cliqué dans l'email reçu.
+// La liste, l'envoi des newsletters et la désinscription sont gérés par Brevo.
+const BREVO_URL = process.env.BREVO_API_URL || 'https://api.brevo.com/v3';
 
-const emailTransporter = nodemailer.createTransport({
-  host: process.env.SMTP_HOST,
-  port: parseInt(process.env.SMTP_PORT || '587'),
-  secure: false,
-  auth: {
-    user: process.env.SMTP_USER,
-    pass: process.env.SMTP_PASS
-  }
-});
+const reponse = (status: number, success: boolean, message: string) =>
+  NextResponse.json({ success, message }, { status });
+
+const texte = (v: unknown) => (typeof v === 'string' ? v.trim().slice(0, 100) : '');
 
 export async function POST(request: NextRequest) {
-  try {
-    const body = await request.json();
-    const { email, nom, prenom, telephone, source = 'website' } = body;
+  const body = await request.json().catch(() => null);
+  const email = typeof body?.email === 'string' ? body.email.trim().toLowerCase() : '';
+  if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return reponse(400, false, 'Email invalide');
+  }
 
-    // Validation
-    if (!email || !email.includes('@')) {
-      return NextResponse.json({ 
-        success: false, 
-        message: 'Email invalide' 
-      }, { status: 400 });
-    }
+  const cle = process.env.BREVO_API_KEY;
+  const liste = Number(process.env.BREVO_LIST_ID);
+  const modele = Number(process.env.BREVO_DOI_TEMPLATE_ID);
+  if (!cle || !liste || !modele) {
+    console.error('Newsletter : BREVO_API_KEY, BREVO_LIST_ID ou BREVO_DOI_TEMPLATE_ID manquant');
+    return reponse(503, false, "L'inscription est momentanément indisponible.");
+  }
 
-    const connection = await mysql.createConnection(dbConfig);
-    
-    // Appel de la procédure stockée
-    const [results] = await connection.execute(
-      'CALL AjouterAbonne(?, ?, ?, ?, ?)',
-      [email, nom || '', prenom || '', telephone || '', source]
-    ) as any;
-
-    const subscriberId = results[0][0].subscriber_id;
-    const token = results[0][0].token;
-
-    // Envoi email de confirmation
-    await envoyerEmailConfirmation(email, prenom, token);
-
-    await connection.end();
-
-    return NextResponse.json({
-      success: true,
-      message: 'Inscription réussie ! Vérifiez votre email.',
-      subscriberId
+  const envoyer = (attributes?: Record<string, string>) =>
+    fetch(`${BREVO_URL}/contacts/doubleOptinConfirmation`, {
+      method: 'POST',
+      headers: { 'api-key': cle, 'content-type': 'application/json', accept: 'application/json' },
+      body: JSON.stringify({
+        email,
+        includeListIds: [liste],
+        templateId: modele,
+        redirectionUrl: `${SITE_URL}/newsletter/confirmee`,
+        ...(attributes && { attributes }),
+      }),
+      signal: AbortSignal.timeout(10000),
     });
 
-  } catch (error: any) {
-    console.error('Erreur inscription:', error);
-    
-    if (error.code === 'ER_DUP_ENTRY') {
-      return NextResponse.json({
-        success: false,
-        message: 'Cet email est déjà inscrit'
-      }, { status: 409 });
-    }
-    
-    return NextResponse.json({
-      success: false,
-      message: 'Erreur lors de l\'inscription'
-    }, { status: 500 });
+  try {
+    const attributs = Object.fromEntries(
+      Object.entries({ PRENOM: texte(body.prenom), NOM: texte(body.nom) }).filter(([, v]) => v),
+    );
+    const avecNom = Object.keys(attributs).length > 0;
+    let res = await envoyer(avecNom ? attributs : undefined);
+    // Brevo refuse un champ absent du compte : on garde au moins l'inscription.
+    if (res.status === 400 && avecNom) res = await envoyer();
+    if (res.ok) return reponse(200, true, 'Vérifiez votre boîte mail pour confirmer votre inscription.');
+    console.error('Newsletter : Brevo a répondu', res.status, (await res.text()).slice(0, 300));
+  } catch (error) {
+    console.error('Newsletter : Brevo injoignable', error);
   }
-}
-
-async function envoyerEmailConfirmation(email: string, prenom: string, token: string) {
-  const lienDesabonnement = `${process.env.NEXT_PUBLIC_BASE_URL}/api/newsletter/unsubscribe/${token}`;
-  
-  const mailOptions = {
-    from: process.env.FROM_EMAIL,
-    to: email,
-    subject: 'Confirmation d\'inscription à notre newsletter FINGEC',
-    html: `
-      <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-        <h2 style="color: #2563eb;">Bienvenue ${prenom || ''} !</h2>
-        <p>Merci de vous être inscrit à notre newsletter FINGEC. Vous recevrez nos dernières actualités juridiques, comptables et fiscales.</p>
-        <p>Si vous souhaitez vous désabonner, <a href="${lienDesabonnement}" style="color: #2563eb;">cliquez ici</a>.</p>
-        <hr style="margin: 20px 0;">
-        <small style="color: #666;">FINGEC - Cabinet d'expertise comptable</small>
-      </div>
-    `
-  };
-
-  return emailTransporter.sendMail(mailOptions);
+  return reponse(502, false, "L'inscription n'a pas pu aboutir. Veuillez réessayer plus tard.");
 }

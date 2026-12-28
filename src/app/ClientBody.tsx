@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { usePathname } from "next/navigation";
+import { Toaster } from "react-hot-toast";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import ChatbotWidget from "@/components/chat/ChatbotWidget";
@@ -75,6 +76,7 @@ export default function ClientBody({
     {/* Init de Tarteaucitron ici (client-side only) */}
       <TarteaucitronInit />
 
+      <Toaster position="top-center" />
       <Header />
 
       <main className="flex-grow pt-20">

@@ -24,7 +24,6 @@ interface SubscriptionForm {
   email: string;
   nom: string;
   prenom: string;
-  telephone: string;
 }
 
 type RSSArticle = {
@@ -53,7 +52,6 @@ export default function BaseDocumentation() {
     email: '',
     nom: '',
     prenom: '',
-    telephone: ''
   });
   
   const [loading, setLoading] = useState(false);
@@ -161,14 +159,13 @@ export default function BaseDocumentation() {
       const result = await response.json();
 
       if (result.success) {
-        toast.success('Inscription réussie !');
+        toast.success(result.message);
         setSubscribed(true);
         localStorage.setItem('newsletter_subscribed_base-documentation', 'true');
         setFormData({
           email: '',
           nom: '',
           prenom: '',
-          telephone: ''
         });
       } else {
         toast.error(result.message || 'Erreur lors de l\'inscription');
@@ -194,10 +191,10 @@ export default function BaseDocumentation() {
                   </svg>
                 </div>
                 <h3 className="text-2xl font-bold text-green-800 mb-4">
-                  Vous êtes inscrit à notre newsletter !
+                  Plus qu'une étape : confirmez votre inscription
                 </h3>
                 <p className="text-green-700 text-lg">
-                  Merci pour votre inscription. Vous recevrez nos actualités par email.
+                  Un email vient de vous être envoyé. Cliquez sur le lien qu'il contient pour recevoir nos actualités.
                 </p>
               </div>
             </div>
@@ -280,21 +277,6 @@ export default function BaseDocumentation() {
                     </div>
                   </div>
 
-                  <div>
-                    <label htmlFor="telephone" className="block text-sm font-medium text-gray-700 mb-2">
-                      Téléphone
-                    </label>
-                    <input
-                      type="tel"
-                      id="telephone"
-                      name="telephone"
-                      value={formData.telephone}
-                      onChange={handleInputChange}
-                      className="w-full px-4 py-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
-                      placeholder="06 12 34 56 78"
-                    />
-                  </div>
-
                   <div className="text-center">
                     <button
                       type="button"
@@ -328,7 +310,7 @@ export default function BaseDocumentation() {
               </div>
 
               <p className="text-sm text-center text-muted-foreground">
-                En vous inscrivant, vous acceptez de recevoir nos communications.
+                En vous inscrivant, vous acceptez de recevoir nos actualités par email. Vous pouvez vous désinscrire à tout moment grâce au lien présent dans chaque email.
               </p>
             </form>
           </div>
